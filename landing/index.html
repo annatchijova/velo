@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VELO — Zero-knowledge forensic attestation on Midnight</title>
+<meta name="description" content="VELO — prove a forensic verdict without disclosing the evidence. Live on Midnight preview. Slides, live app and docs.">
+<style>
+:root{
+  --cy:#22d3ee; --in:#6366f1; --deep:#4f46e5;
+  --bg:#05070d; --ink:#0b1220; --md:#9aa8bf;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100%;font-family:var(--sans);color:#e7edf7;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1100px 640px at 8% -8%, rgba(99,102,241,.30), transparent 60%),
+    radial-gradient(900px 560px at 100% 4%, rgba(34,211,238,.16), transparent 58%),
+    radial-gradient(760px 520px at 60% 118%, rgba(79,70,229,.18), transparent 60%),
+    linear-gradient(160deg,#070a12 0%,#0b1327 55%,#140f34 100%);
+  background-attachment:fixed;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 26px}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0 6px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand svg{width:30px;height:30px}
+.brand b{font-size:18px;font-weight:800;letter-spacing:.22em}
+.brand small{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#7c8bab;
+  text-transform:uppercase;margin-left:4px;display:none}
+@media(min-width:720px){.brand small{display:inline}}
+.langtoggle{display:flex;border:1px solid rgba(255,255,255,.18);border-radius:999px;overflow:hidden}
+.langtoggle button{font:inherit;font-size:12px;font-weight:700;letter-spacing:.04em;
+  background:transparent;border:none;color:#aeb9cd;padding:8px 15px;cursor:pointer}
+.langtoggle button[aria-pressed="true"]{background:#fff;color:#0b1220}
+
+/* hero */
+.hero{padding:52px 0 30px;text-align:center}
+.kick{font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.22em;color:var(--cy);
+  text-transform:uppercase;margin-bottom:20px}
+.velo{font-size:clamp(64px,13vw,120px);font-weight:800;letter-spacing:.05em;line-height:1;margin-bottom:14px}
+.tag{font-size:clamp(24px,4.6vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.12;text-wrap:balance}
+.tag .accent{color:var(--cy)}
+.hero-logo{width:min(430px,86vw);height:auto;display:block;margin:0 auto;border-radius:22px;
+  border:1px solid rgba(255,255,255,.07);box-shadow:0 26px 70px rgba(0,0,0,.55)}
+.lead{margin:26px auto 0;max-width:620px;font-size:18px;color:#bccadf;line-height:1.5}
+
+/* primary CTA */
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:34px;
+  background:linear-gradient(135deg,var(--cy),var(--in));color:#04121a;
+  font-size:18px;font-weight:800;letter-spacing:-.01em;padding:16px 30px;border-radius:14px;
+  box-shadow:0 14px 40px rgba(34,211,238,.28);transition:transform .12s ease,box-shadow .12s ease}
+.cta:hover{transform:translateY(-2px);box-shadow:0 20px 52px rgba(34,211,238,.38)}
+.cta svg{width:19px;height:19px}
+.secondary{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:18px}
+.slink{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:700;color:#c7d2e4;
+  border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:11px 18px;
+  transition:border-color .12s,color .12s,background .12s}
+.slink:hover{border-color:rgba(34,211,238,.5);color:#fff;background:rgba(34,211,238,.06)}
+.slink svg{width:17px;height:17px}
+.hosted{margin-top:20px;font-family:var(--mono);font-size:12.5px;color:#7c8bab;line-height:1.7}
+.hosted .addr{color:#9fb0cc;word-break:break-all}
+.dot{color:var(--cy);margin:0 8px}
+
+/* section */
+.section{padding:30px 0}
+.shead{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}
+.shead h2{font-size:16px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#dbe4f2}
+.shead .line{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.16),transparent)}
+
+/* deck cards */
+.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:16px}
+.deck{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+  min-height:150px;padding:22px;border-radius:15px;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);
+  transition:transform .12s ease,border-color .12s ease,background .12s ease}
+.deck:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.07)}
+.deck .dt{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.14}
+.deck .dd{font-size:14px;color:#a7b4cc;line-height:1.45;margin-top:7px}
+.deck .meta{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.06em;color:#8394b2}
+.chip{border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:3px 9px}
+.deck.primary{background:linear-gradient(150deg,rgba(34,211,238,.14),rgba(99,102,241,.12));
+  border-color:rgba(34,211,238,.42)}
+.arw{position:absolute;top:20px;right:20px;color:#8394b2;font-size:18px;transition:color .12s,transform .12s}
+.deck:hover .arw{color:var(--cy);transform:translate(2px,-2px)}
+
+/* page links */
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(226px,1fr));gap:10px}
+.page{display:flex;align-items:center;gap:11px;padding:13px 16px;border-radius:11px;
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.10);
+  font-size:15px;font-weight:600;color:#c7d2e4;transition:border-color .12s,color .12s,background .12s}
+.page:hover{border-color:rgba(34,211,238,.4);color:#fff;background:rgba(34,211,238,.06)}
+.page .g{width:6px;height:6px;border-radius:50%;background:var(--cy);flex:none;opacity:.8}
+.page small{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#69789a}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.ref{display:block;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);transition:border-color .12s,transform .12s}
+.ref:hover{border-color:rgba(34,211,238,.5);transform:translateY(-2px)}
+.ref img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid rgba(255,255,255,.12)}
+.ref span{display:block;padding:13px 15px;color:#c7d2e4;font-size:14px;font-weight:700}
+.ref small{display:block;padding:0 15px 14px;color:#7c8bab;font-family:var(--mono);font-size:11px}
+
+footer{padding:40px 0 54px;text-align:center;font-family:var(--mono);font-size:12px;
+  color:#66748f;letter-spacing:.06em}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body class="lang-en">
+
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+  <linearGradient id="vg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#6366f1"/>
+  </linearGradient>
+</defs></svg>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" fill="none">
+        <path d="M5 7 L20 34 L35 7" stroke="url(#vg)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="20" cy="14.5" r="4.8" stroke="#fff" stroke-opacity=".6" stroke-width="1.7"/>
+        <circle cx="20" cy="14.5" r="1.6" fill="#22d3ee"/>
+      </svg>
+      <b>VELO</b><small>Midnight Hack Buenos Aires</small>
+    </div>
+    <div class="langtoggle">
+      <button id="btn-en" aria-pressed="true" onclick="setLang('en')">EN</button>
+      <button id="btn-es" aria-pressed="false" onclick="setLang('es')">ES</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <img class="hero-logo" src="logo.jpg" width="1254" height="1254"
+      alt="VELO — The verdict is visible. The victim is not. Zero-knowledge attestation of forensic verdicts on Midnight." />
+    <div class="lead" data-es="Probar que un hallazgo forense se produjo bajo las reglas exigidas — sin revelar la evidencia que lo produjo.">Prove a forensic finding was produced under the required rules — without disclosing the evidence that produced it.</div>
+
+    <a class="cta" href="https://velo-1048644120951.us-central1.run.app/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <span data-es="Abrir la app en vivo">Open the live app</span>
+    </a>
+
+    <div class="secondary">
+      <a class="slink" href="https://youtu.be/AHBEUcrzf48" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8zM10 15.5v-7l6 3.5-6 3.5z"/></svg>
+        <span data-es="Ver el video demo">Watch the demo</span>
+      </a>
+      <a class="slink" href="https://github.com/annatchijova/velo" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.5v-1.7c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+
+    <div class="hosted">
+      <span data-es="Contrato vivo en Midnight preview">Contract live on Midnight preview</span>
+      <span class="dot">·</span>
+      <span class="addr">46cac58c4eb0e034b4211d754bfe67f7e8e1aa08d448ebd089437ed573023d9d</span>
+    </div>
+  </header>
+
+  <!-- SLIDES -->
+  <section class="section">
+    <div class="shead">
+      <h2 data-es="Presentaciones">Slides</h2><div class="line"></div>
+    </div>
+    <div class="decks">
+      <a class="deck primary" href="https://annatchijova.github.io/vigia/velo-pitch-deck.html" target="_blank" rel="noopener">
+        <span class="arw">&#8599;</span>
+        <div>
+          <div class="dt" data-es="Pitch — Bilingüe">Pitch — Bilingual</div>
+          <div class="dd" data-es="El recorrido completo: problema, mecanismo, negativas y por qué tiene que ser ZK.">The full walkthrough: problem, mechanism, refusals, and why it has to be ZK.</div>
+        </div>
+        <div class="meta"><span class="chip">22</span><span data-es="slides · EN / ES">slides · EN / ES</span></div>
+      </a>
+      <a class="deck" href="https://annatchijova.github.io/vigia/velo-pitch.html" target="_blank" rel="noopener">
+        <span class="arw">&#8599;</span>
+        <div>
+          <div class="dt" data-es="Pitch — Extendido">Pitch — Extended</div>
+          <div class="dd" data-es="La baraja larga, exportada como slides.">The long deck, exported as slides.</div>
+        </div>
+        <div class="meta"><span class="chip">30</span><span data-es="slides · EN / ES">slides · EN / ES</span></div>
+      </a>
+      <a class="deck" href="https://annatchijova.github.io/vigia/velo-pitch-en.html" target="_blank" rel="noopener">
+        <span class="arw">&#8599;</span>
+        <div>
+          <div class="dt" data-es="Pitch — Inglés">Pitch — English</div>
+          <div class="dd" data-es="Versión compacta en inglés.">Compact English-only version.</div>
+        </div>
+        <div class="meta"><span class="chip">16</span><span>slides · EN</span></div>
+      </a>
+      <a class="deck" href="https://annatchijova.github.io/vigia/velo-faq-en.html" target="_blank" rel="noopener">
+        <span class="arw">&#8599;</span>
+        <div>
+          <div class="dt">FAQ — English</div>
+          <div class="dd" data-es="Las preguntas difíciles, respondidas.">The hard questions, answered.</div>
+        </div>
+        <div class="meta"><span class="chip">10</span><span>slides · EN</span></div>
+      </a>
+      <a class="deck" href="https://annatchijova.github.io/vigia/velo-faq-es.html" target="_blank" rel="noopener">
+        <span class="arw">&#8599;</span>
+        <div>
+          <div class="dt">FAQ — Español</div>
+          <div class="dd" data-es="Las preguntas difíciles, respondidas.">The hard questions, answered.</div>
+        </div>
+        <div class="meta"><span class="chip">10</span><span>slides · ES</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- PAGES -->
+  <section class="section">
+    <div class="shead">
+      <h2 data-es="Páginas">Pages</h2><div class="line"></div>
+    </div>
+    <div class="pages">
+      <a class="page" href="https://annatchijova.github.io/vigia/veloarchitecture-diagram.html" target="_blank" rel="noopener"><span class="g"></span><span data-es="Diagrama de arquitectura">Architecture diagram</span><small>EN / ES</small></a>
+      <a class="page" href="https://annatchijova.github.io/vigia/velo-architecture.html" target="_blank" rel="noopener"><span class="g"></span><span data-es="Arquitectura">Architecture</span><small>EN / ES</small></a>
+      <a class="page" href="https://annatchijova.github.io/vigia/velotechnical-status.html" target="_blank" rel="noopener"><span class="g"></span><span data-es="Estado técnico">Technical status</span><small>EN / ES</small></a>
+      <a class="page" href="https://annatchijova.github.io/vigia/velo-identity.html" target="_blank" rel="noopener"><span class="g"></span><span data-es="Identidad">Identity</span><small>EN / ES</small></a>
+      <a class="page" href="https://annatchijova.github.io/vigia/velo-business.html" target="_blank" rel="noopener"><span class="g"></span><span data-es="Negocio">Business</span><small>EN / ES</small></a>
+      <a class="page" href="https://annatchijova.github.io/vigia/velo-roadmap.html" target="_blank" rel="noopener"><span class="g"></span><span data-es="Roadmap">Roadmap</span><small>EN / ES</small></a>
+      <a class="page" href="https://annatchijova.github.io/vigia/velo-sin-zk-no-hay-velo.html" target="_blank" rel="noopener"><span class="g"></span><span data-es="Sin ZK no hay VELO">No ZK, no VELO</span><small>EN / ES</small></a>
+    </div>
+  </section>
+
+  <!-- REFERENCE IMAGES -->
+  <section class="section">
+    <div class="shead">
+      <h2 data-es="Imágenes de referencia">Reference images</h2><div class="line"></div>
+    </div>
+    <div class="refs">
+      <a class="ref" href="assets/reference/attest-submitting-proof.png" target="_blank" rel="noopener"><img src="assets/reference/attest-submitting-proof.png" alt="VELO proof submission screen" loading="lazy"><span data-es="Envío de prueba">Proof submission</span><small>Local reference asset</small></a>
+      <a class="ref" href="assets/reference/attest-verified-onchain.png" target="_blank" rel="noopener"><img src="assets/reference/attest-verified-onchain.png" alt="VELO verified on-chain screen" loading="lazy"><span data-es="Prueba verificada">Verified on-chain</span><small>Local reference asset</small></a>
+      <a class="ref" href="assets/reference/explorer-contract-deployed.png" target="_blank" rel="noopener"><img src="assets/reference/explorer-contract-deployed.png" alt="Midnight explorer contract deployment screen" loading="lazy"><span data-es="Contrato desplegado">Contract deployed</span><small>Local reference asset</small></a>
+      <a class="ref" href="assets/reference/explorer-ledger-state.png" target="_blank" rel="noopener"><img src="assets/reference/explorer-ledger-state.png" alt="Midnight explorer ledger state screen" loading="lazy"><span data-es="Estado del ledger">Ledger state</span><small>Local reference asset</small></a>
+      <a class="ref" href="assets/reference/arquitectura.png" target="_blank" rel="noopener"><img src="assets/reference/arquitectura.png" alt="VELO architecture diagram" loading="lazy"><span data-es="Arquitectura">Architecture</span><small>Local reference asset</small></a>
+    </div>
+  </section>
+
+  <footer>VELO &middot; 2026 &middot; v0.1.0 &middot; <span data-es="El veredicto se ve. La víctima no.">The verdict is visible. The victim is not.</span></footer>
+
+</div>
+
+<script>
+// i18n: English lives in the DOM; data-es / data-es-html hold the Spanish.
+const nodes = [];
+document.querySelectorAll('[data-es],[data-es-html]').forEach(el => {
+  nodes.push({ el, es: el.getAttribute('data-es'), esHtml: el.getAttribute('data-es-html'), en: el.innerHTML });
+});
+function setLang(lang){
+  const isEs = lang === 'es';
+  nodes.forEach(n => {
+    if (isEs){ if (n.esHtml != null) n.el.innerHTML = n.esHtml; else if (n.es != null) n.el.textContent = n.es; }
+    else n.el.innerHTML = n.en;
+  });
+  document.documentElement.lang = lang;
+  document.body.className = 'lang-' + lang;
+  document.getElementById('btn-en').setAttribute('aria-pressed', String(!isEs));
+  document.getElementById('btn-es').setAttribute('aria-pressed', String(isEs));
+}
+</script>
+</body>
+</html>

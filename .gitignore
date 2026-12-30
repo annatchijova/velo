@@ -40,3 +40,5 @@ midnight-level-db-deploy/
 
 # Capture that dumps the per-case salts in cleartext — see 2358444.
 visual/no-publicar/
+*.bak
+.~lock.*#
